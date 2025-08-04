@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package taskscheduler;
+
+option go_package = "github.com/example/taskscheduler/proto";
+
+service TaskService {
+  rpc CreateTask (Task) returns (TaskResponse);
+  rpc DeleteTask (TaskId) returns (TaskResponse);
+  rpc GetAllTasks (Empty) returns (TaskList);
+  rpc GetRunningTasks (Empty) returns (TaskList);
+  rpc ScheduleTask (TaskId) returns (TaskResponse);
+  rpc UnscheduleTask (TaskId) returns (TaskResponse);
+}
+
+message Task {
+  string id = 1;
+  string name = 2;
+  bool isRunning = 3;
+}
+
+message TaskId {
+  string id = 1;
+}
+
+message TaskResponse {
+  bool success = 1;
+  string message = 2;
+  Task task = 3;
+}
+
+message TaskList {
+  repeated Task tasks = 1;
+}
+
+message Empty {}
